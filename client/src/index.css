@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+/* Global override to prevent Bootstrap from applying underlines to links */
+a, a:hover, a:focus, a:visited, .nav-link, .btn {
+  text-decoration: none !important;
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out forwards;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ANACOM LUXURY DARK MODE THEME SYSTEM
+   Applies across all pages of Partner, Admin, and Guest Portals
+═══════════════════════════════════════════════════════════════════════════ */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b132b !important;
+  color: #f1f5f9 !important;
+}
+
+/* ── Primary Canvas Backgrounds ── */
+.dark .bg-\[\#f8fafc\],
+.dark .bg-\[\#fafbfc\],
+.dark .bg-slate-50,
+.dark main.bg-\[\#f8fafc\],
+.dark div.bg-\[\#f8fafc\],
+.dark [class*="bg-[#f8fafc]"],
+.dark [class*="bg-[#fafbfc]"] {
+  background-color: #0b132b !important;
+}
+
+/* ── Elevated Surfaces (Cards, Panels, Sidebars, Modals, Topbars, Dropdowns) ── */
+.dark .bg-white,
+.dark aside.bg-white,
+.dark header.bg-white,
+.dark nav.bg-white,
+.dark .bg-white\/98,
+.dark .bg-white\/95,
+.dark .bg-white\/90,
+.dark .bg-white\/85,
+.dark .bg-white\/80,
+.dark .bg-white\/75,
+.dark .bg-white\/70,
+.dark .bg-white\/65,
+.dark .bg-white\/60,
+.dark .bg-white\/50,
+.dark [class*="bg-white/98"],
+.dark [class*="bg-white/95"],
+.dark [class*="bg-white/90"],
+.dark [class*="bg-white/85"],
+.dark [class*="bg-white/80"],
+.dark [class*="bg-white/70"],
+.dark [class*="bg-white/60"],
+.dark [class*="bg-white/50"] {
+  background-color: #111d3a !important;
+}
+
+.dark header.bg-white\/80,
+.dark nav.bg-white\/95,
+.dark header[class*="bg-white"],
+.dark nav[class*="bg-white"] {
+  background-color: rgba(17, 29, 58, 0.94) !important;
+  backdrop-filter: blur(16px);
+}
+
+/* ── Card & Surface Borders in Dark Mode ── */
+.dark .border-white,
+.dark .border-white\/90,
+.dark .border-white\/80,
+.dark .border-white\/70,
+.dark .border-white\/60,
+.dark .border-white\/50,
+.dark .border-white\/30,
+.dark .border-white\/20,
+.dark [class*="border-white/90"],
+.dark [class*="border-white/80"],
+.dark [class*="border-white/70"],
+.dark [class*="border-white/60"],
+.dark [class*="border-white/50"],
+.dark [class*="border-white/30"] {
+  border-color: #1e2d52 !important;
+}
+
+/* ── Elevated Card Shadows in Dark Mode ── */
+.dark [class*="shadow-[0_8px_30px"],
+.dark [class*="shadow-[0_4px_20px"],
+.dark [class*="shadow-[0_16px_48px"],
+.dark [class*="shadow-[0_4px_30px"] {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ── Secondary Surfaces (Pills, Chips, Inset Panels, Sub-cards) ── */
+.dark .bg-slate-100,
+.dark .bg-slate-100\/90,
+.dark .bg-slate-100\/80,
+.dark .bg-slate-100\/70,
+.dark .bg-slate-100\/50,
+.dark .bg-slate-50,
+.dark .bg-slate-50\/80,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/50,
+.dark [class*="bg-slate-100"],
+.dark [class*="bg-slate-50"] {
+  background-color: #16223f !important;
+}
+
+/* ── Switcher Buttons & Segmented Controls in Dark Mode ── */
+.dark [class*="bg-slate-100"] button.bg-white,
+.dark .bg-slate-100\/90 button.bg-white,
+.dark div.bg-slate-100\/90 button[class*="bg-white"] {
+  background-color: #1e2d52 !important;
+  color: #60a5fa !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ── Pastel / Tinted KPI icon containers & badges ── */
+.dark .bg-\[\#eff6ff\],
+.dark .bg-\[\#eff6ff\]\/50,
+.dark [class*="bg-[#eff6ff]"] {
+  background-color: rgba(37, 99, 235, 0.2) !important;
+  color: #60a5fa !important;
+}
+
+.dark .bg-\[\#eff6ff\] svg,
+.dark [class*="bg-[#eff6ff]"] svg {
+  color: #60a5fa !important;
+}
+
+.dark .bg-\[\#f5f3ff\],
+.dark [class*="bg-[#f5f3ff]"] {
+  background-color: rgba(99, 102, 241, 0.2) !important;
+  color: #a5b4fc !important;
+}
+
+.dark .bg-\[\#f5f3ff\] svg,
+.dark [class*="bg-[#f5f3ff]"] svg {
+  color: #a5b4fc !important;
+}
+
+.dark .bg-\[\#fefce8\],
+.dark [class*="bg-[#fefce8]"] {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+}
+
+.dark .bg-\[\#fefce8\] svg,
+.dark [class*="bg-[#fefce8]"] svg {
+  color: #fcd34d !important;
+}
+
+.dark .bg-\[\#f0fdf4\],
+.dark .bg-\[\#ecfdf5\],
+.dark [class*="bg-[#f0fdf4]"],
+.dark [class*="bg-[#ecfdf5]"] {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+}
+
+.dark .bg-\[\#f0fdf4\] svg,
+.dark [class*="bg-[#f0fdf4]"] svg {
+  color: #6ee7b7 !important;
+}
+
+/* ── Timeline rings & lines in Dark Mode ── */
+.dark .ring-white {
+  --tw-ring-color: #111d3a !important;
+  box-shadow: 0 0 0 4px #111d3a !important;
+}
+
+/* ── Interactive Hover Backgrounds ── */
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-slate-200:hover,
+.dark .hover\:bg-slate-50\/80:hover,
+.dark .hover\:bg-slate-50\/50:hover,
+.dark .hover\:bg-blue-50\/50:hover,
+.dark [class*="hover:bg-slate-50"]:hover,
+.dark [class*="hover:bg-slate-100"]:hover {
+  background-color: #1a2744 !important;
+}
+
+/* ── Borders & Dividers ── */
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/60,
+.dark .border-slate-200\/70,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/90,
+.dark .border-slate-300,
+.dark .border-slate-200\/50,
+.dark [class*="border-slate-100"],
+.dark [class*="border-slate-200"] {
+  border-color: #1e2d52 !important;
+}
+
+.dark .divide-slate-100 > * + *,
+.dark .divide-slate-200 > * + *,
+.dark .divide-slate-200\/60 > * + * {
+  border-color: #1e2d52 !important;
+}
+
+/* ── Typography & Contrasts ── */
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-black {
+  color: #f8fafc !important;
+}
+
+.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-slate-400 {
+  color: #7b8ea5 !important;
+}
+
+/* ── Inputs, Selects, & Textareas ── */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark select,
+.dark textarea {
+  background-color: #16223f !important;
+  color: #f8fafc !important;
+  border-color: #27375e !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #3b82f6 !important;
+  background-color: #1a2744 !important;
+}
+
+/* ── Active Sidebar Navigation Links ── */
+.dark aside a.bg-white,
+.dark aside a.font-bold.text-\[\#2563eb\] {
+  background-color: #1a2744 !important;
+  color: #60a5fa !important;
+  border-color: #27375e !important;
+}
+
+.dark aside a.text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+.dark aside a.text-slate-600:hover {
+  background-color: #16223f !important;
+  color: #f8fafc !important;
+}
+
+/* ── Status Pills & Badges In Dark Mode ── */
+.dark .bg-slate-200,
+.dark [class*="bg-slate-200"] {
+  background-color: #1e2d52 !important;
+  color: #93c5fd !important;
+}
+
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/70,
+.dark .bg-emerald-50\/80 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.dark .bg-emerald-100,
+.dark [class*="bg-emerald-100"] {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+  color: #34d399 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+.dark .bg-blue-50,
+.dark .bg-blue-50\/70,
+.dark .bg-blue-50\/80 {
+  background-color: rgba(37, 99, 235, 0.18) !important;
+  border-color: rgba(37, 99, 235, 0.35) !important;
+}
+
+.dark .bg-blue-100,
+.dark [class*="bg-blue-100"] {
+  background-color: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-50\/60,
+.dark .bg-amber-50\/70,
+.dark .bg-amber-50\/80,
+.dark [class*="bg-amber-50"] {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.25) !important;
+}
+
+.dark .bg-amber-100,
+.dark [class*="bg-amber-100"] {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+
+.dark .bg-rose-50,
+.dark .bg-rose-50\/70,
+.dark .bg-rose-50\/80,
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.dark .bg-rose-100,
+.dark [class*="bg-rose-100"] {
+  background-color: rgba(239, 68, 68, 0.22) !important;
+  color: #f87171 !important;
+  border-color: rgba(239, 68, 68, 0.35) !important;
+}
+
+.dark .bg-purple-50,
+.dark .bg-purple-50\/70,
+.dark .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.18) !important;
+  border-color: rgba(99, 102, 241, 0.35) !important;
+}
+
+.dark .bg-sky-50,
+.dark .bg-sky-50\/70 {
+  background-color: rgba(14, 165, 233, 0.18) !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+
+/* ── Vibrant Status & Accent Typography in Dark Mode ── */
+.dark .text-emerald-700,
+.dark .text-emerald-800,
+.dark .text-emerald-600 {
+  color: #34d399 !important;
+}
+
+.dark .text-purple-700,
+.dark .text-purple-600 {
+  color: #c084fc !important;
+}
+
+.dark .text-amber-700,
+.dark .text-amber-800,
+.dark .text-amber-600,
+.dark .text-amber-900,
+.dark .text-amber-950,
+.dark [class*="text-amber-9"] {
+  color: #fde68a !important;
+}
+
+.dark [class*="text-amber-900/80"] {
+  color: #fcd34d !important;
+}
+
+.dark .text-rose-700,
+.dark .text-rose-800,
+.dark .text-rose-600 {
+  color: #f87171 !important;
+}
+
+.dark .text-blue-700,
+.dark .text-blue-800 {
+  color: #60a5fa !important;
+}
+
+/* ── Tables & Sticky Matrix Columns in Dark Mode ── */
+.dark table thead th {
+  background-color: #0e172e !important;
+  color: #f1f5f9 !important;
+  border-color: #1e2d52 !important;
+}
+
+.dark th.sticky,
+.dark td.sticky,
+.dark table th.sticky,
+.dark table td.sticky {
+  background-color: #111d3a !important;
+  border-color: #1e2d52 !important;
+  color: #f8fafc !important;
+}
+
+.dark table tbody tr {
+  border-color: #1e2d52 !important;
+}
+
+.dark table tbody tr.bg-slate-100\/70,
+.dark table tbody tr[class*="bg-slate-100"] {
+  background-color: #16223f !important;
+  border-color: #1e2d52 !important;
+}
+
+.dark table tbody tr.bg-white\/70,
+.dark table tbody tr[class*="bg-white"] {
+  background-color: #111d3a !important;
+}
+
+.dark table tbody tr:hover {
+  background-color: #16223f !important;
+}
+
+/* ── ARI Matrix Day Column Highlights & Vacant Cells in Dark Mode ── */
+.dark td[class*="bg-blue-50"],
+.dark [class*="bg-blue-50/"] {
+  background-color: rgba(37, 99, 235, 0.14) !important;
+}
+
+.dark td[class*="bg-amber-50"],
+.dark [class*="bg-amber-50/"] {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+.dark td[class*="bg-purple-50"],
+.dark [class*="bg-purple-50/"] {
+  background-color: rgba(168, 85, 247, 0.14) !important;
+}
+
+.dark .border-dashed.border-slate-200,
+.dark [class*="border-dashed"] {
+  border-color: #27375e !important;
+  background-color: rgba(17, 29, 58, 0.6) !important;
+}
+
+.dark .border-dashed:hover,
+.dark td:hover .border-dashed {
+  border-color: #10b981 !important;
+  background-color: rgba(16, 185, 129, 0.12) !important;
+}
+
+.dark select option {
+  background-color: #111d3a !important;
+  color: #f8fafc !important;
+}
+
+/* ── Recharts / Charts ── */
+.dark .recharts-cartesian-grid-horizontal line,
+.dark .recharts-cartesian-grid-vertical line {
+  stroke: #1e2d52 !important;
+}
+
+.dark .recharts-text,
+.dark .recharts-cartesian-axis-tick-value {
+  fill: #94a3b8 !important;
+}
+
+.dark .recharts-default-tooltip {
+  background-color: #111d3a !important;
+  border-color: #1e2d52 !important;
+  color: #f8fafc !important;
+}
+
+/* ── Modals & Drawers ── */
+.dark .fixed > div.bg-white,
+.dark [role="dialog"] .bg-white {
+  background-color: #111d3a !important;
+  border-color: #1e2d52 !important;
+  color: #f1f5f9 !important;
+}
+
+/* ── Navigation & Dropdown Dark Overrides ── */
+.dark nav {
+  background-color: rgba(17, 29, 58, 0.95) !important;
+  border-color: #1e2d52 !important;
+}
+
+.dark nav a.text-slate-800,
+.dark nav a span {
+  color: #f8fafc !important;
+}
+
+.dark nav a:hover {
+  background-color: #16223f !important;
+}
+
+/* ── Custom Dark Scrollbar ── */
+.dark ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0b132b;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #27375e;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3b5082;
+}

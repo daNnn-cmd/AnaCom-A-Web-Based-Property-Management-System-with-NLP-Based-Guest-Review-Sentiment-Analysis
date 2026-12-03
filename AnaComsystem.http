@@ -1,0 +1,6 @@
+@AnaComsystem_HostAddress = http://localhost:5148
+
+GET {{AnaComsystem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
